@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Low-Friction Browser Onboarding and Session Continuity | Southern Cross Digital Digest</title>
+  <meta name="description" content="Edition #02 of Southern Cross Digital Digest examining linear mobile sign-up ergonomics, responsive input states, and clean session recovery for web apps.">
+  <meta name="robots" content="index, follow">
+  <meta name="author" content="Alex Reed">
+  <link rel="canonical" href="https://alexreed-apac-notes.onrender.com/notes/apac-mobile-onboarding-ergonomics.html">
+  <style>
+    :root { --canvas: #f4f1ea; --paper: #fffdf9; --ink: #24303c; --sub: #596775; --ochre: #b56d14; --slate-blue: #2c4257; --divider: #ddd6c8; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--canvas); color: var(--ink); font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif; line-height: 1.72; }
+    .digest-frame { max-width: 680px; margin: 2rem auto; background: var(--paper); border: 1px solid var(--divider); padding: 2.2rem 2rem; }
+    header.issue-head { text-align: center; border-bottom: 2px solid var(--slate-blue); padding-bottom: 1.2rem; margin-bottom: 1.9rem; }
+    .issue-pill { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.14em; color: var(--ochre); font-weight: 700; }
+    .issue-brand { display: inline-block; font-size: 0.95rem; font-weight: 700; color: var(--slate-blue); margin-top: 0.35rem; text-decoration: none; }
+    header.issue-head h1 { font-size: 1.62rem; margin: 0.55rem 0; color: var(--slate-blue); line-height: 1.26; }
+    .issue-meta { font-size: 0.88rem; color: var(--sub); margin: 0; }
+    section.brief-item { padding-bottom: 1.45rem; margin-bottom: 1.45rem; border-bottom: 1px solid var(--divider); }
+    section.brief-item:last-of-type { border-bottom: none; margin-bottom: 0; }
+    section.brief-item h2 { font-size: 1.22rem; color: var(--slate-blue); margin: 0 0 0.6rem; }
+    .checklist-box { background: #f8f5ee; padding: 1rem 1.2rem; border-radius: 4px; font-size: 0.93rem; }
+    .checklist-box ul { margin: 0.4rem 0 0; padding-left: 1.2rem; }
+    footer.issue-foot { margin-top: 1.8rem; padding-top: 1rem; border-top: 2px solid var(--slate-blue); font-size: 0.85rem; color: var(--sub); text-align: center; }
+    a { color: var(--ochre); font-weight: 600; }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Low-Friction Browser Onboarding and Session Continuity on APAC Mobile Devices",
+    "description": "Edition #02 of Southern Cross Digital Digest examining linear mobile sign-up ergonomics, responsive input states, and clean session recovery for web apps.",
+    "inLanguage": "en-AU",
+    "datePublished": "2026-12-08",
+    "dateModified": "2026-12-08",
+    "author": {
+      "@type": "Person",
+      "name": "Alex Reed",
+      "homeLocation": {
+        "@type": "Place",
+        "name": "Sydney, Australia"
+      }
+    }
+  }
+  </script>
+</head>
+<body>
+  <div class="digest-frame">
+    <header class="issue-head">
+      <div class="issue-pill">Issue #02 | Sydney, Australia | 2026-12-08</div>
+      <a class="issue-brand" href="/">Southern Cross Digital Digest</a>
+      <h1>Low-Friction Browser Onboarding and Session Continuity on APAC Mobile Devices</h1>
+      <p class="issue-meta">Independent mobile web ergonomics analysis by Alex Reed</p>
+    </header>
+    <main>
+      <section class="brief-item">
+        <h2>1. Why Short Mobile Visits Punish Heavy Forms</h2>
+        <p>Interactive web services across Australia serve audiences who frequently switch between mobile browsers, desktop tabs, and home consoles, a multi-device pattern regularly reflected in <a href="https://igea.net/" rel="noopener noreferrer">IGEA industry reports</a>. When a visitor arrives on a 390-pixel portrait screen for a ten-minute break, asking for eight optional profile fields up front turns curiosity into abandonment before the product itself ever loads.</p>
+        <p>Linear onboarding works better: request only essential credentials first, validate fields clearly after blur rather than flashing red errors mid-typing, and defer profile customisation until after the user has seen the main interface.</p>
+      </section>
+      <section class="brief-item">
+        <h2>2. Responsiveness and Pointer Target Discipline</h2>
+        <p>Form controls must feel immediate under thumb input. Benchmarks from <a href="https://web.dev/articles/inp" rel="noopener noreferrer">web.dev Interaction to Next Paint (INP)</a> place responsive interaction latency at or below 200 milliseconds, while <a href="https://www.w3.org/TR/WCAG22/" rel="noopener noreferrer">W3C WCAG 2.2</a> requires a minimum 24 x 24 CSS px pointer target at Level AA (with 44 x 44 CSS px recommended at Level AAA). Combining generous button padding with native HTML autocomplete attributes prevents mistyped email addresses and lets password managers fill fields cleanly.</p>
+        <p>Password-manager and passkey support deserve dedicated testing on iOS Safari and Android Chrome. Blocking paste actions inside password or one-time verification fields forces mobile visitors to memorise random strings across apps, driving avoidable lockouts and support requests. Keeping standard HTML form names intact lets built-in autofill engines complete sign-in smoothly in two taps, while clear AEST/AEDT helpdesk hours reassure users whenever manual recovery is required.</p>
+      </section>
+      <section class="brief-item">
+        <h2>3. Practical Session Recovery Checklist</h2>
+        <div class="checklist-box">
+          <strong>Four checks before shipping a mobile web onboarding flow:</strong>
+          <ul>
+            <li>Set proper <code>inputmode</code> and <code>autocomplete</code> tokens for email, one-time codes, and passwords.</li>
+            <li>Keep verification links functional across mobile Safari and Chrome tabs without clearing form state.</li>
+            <li>Place plain-English error messages directly beside the relevant field rather than only at the top of the page.</li>
+            <li>Ensure session timeout notices preserve the current route so returning users land back where they left off.</li>
+          </ul>
+        </div>
+      </section>
+      <section class="brief-item">
+        <h2>About This Edition</h2>
+        <p>Alex Reed publishes independent browser UX briefs from Sydney, Australia. Read Edition #01 on the <a href="/">Southern Cross Digital Digest home page</a>.</p>
+      </section>
+    </main>
+    <footer class="issue-foot">
+      <a href="/">Return to Digest Home</a> | Southern Cross Digital Digest by Alex Reed (Sydney, AU)
+    </footer>
+  </div>
+</body>
+</html>
