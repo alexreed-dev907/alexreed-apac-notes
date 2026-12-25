@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Writing Plain-English Incident Timelines and Public Status Pages | Southern Cross Digital Digest</title>
+  <meta name="description" content="Edition #05 of Southern Cross Digital Digest outlining practical standards for clear incident timelines, time-zone labelling, and accessible public status pages.">
+  <meta name="robots" content="index, follow">
+  <meta name="author" content="Alex Reed">
+  <link rel="canonical" href="https://alexreed-apac-notes.onrender.com/notes/service-status-incident-timelines-plain-english.html">
+  <style>
+    :root { --canvas: #f4f1ea; --paper: #fffdf9; --ink: #24303c; --sub: #596775; --ochre: #b56d14; --slate-blue: #2c4257; --divider: #ddd6c8; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--canvas); color: var(--ink); font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif; line-height: 1.72; }
+    .digest-frame { max-width: 680px; margin: 2rem auto; background: var(--paper); border: 1px solid var(--divider); padding: 2.2rem 2rem; }
+    header.issue-head { text-align: center; border-bottom: 2px solid var(--slate-blue); padding-bottom: 1.2rem; margin-bottom: 1.9rem; }
+    .issue-pill { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.14em; color: var(--ochre); font-weight: 700; }
+    .issue-brand { display: inline-block; font-size: 0.95rem; font-weight: 700; color: var(--slate-blue); margin-top: 0.35rem; text-decoration: none; }
+    header.issue-head h1 { font-size: 1.62rem; margin: 0.55rem 0; color: var(--slate-blue); line-height: 1.26; }
+    .issue-meta { font-size: 0.88rem; color: var(--sub); margin: 0; }
+    section.brief-item { padding-bottom: 1.45rem; margin-bottom: 1.45rem; border-bottom: 1px solid var(--divider); }
+    section.brief-item:last-of-type { border-bottom: none; margin-bottom: 0; }
+    section.brief-item h2 { font-size: 1.22rem; color: var(--slate-blue); margin: 0 0 0.6rem; }
+    .checklist-box { background: #f8f5ee; padding: 1rem 1.2rem; border-radius: 4px; font-size: 0.93rem; }
+    .checklist-box ul { margin: 0.4rem 0 0; padding-left: 1.2rem; }
+    footer.issue-foot { margin-top: 1.8rem; padding-top: 1rem; border-top: 2px solid var(--slate-blue); font-size: 0.85rem; color: var(--sub); text-align: center; }
+    a { color: var(--ochre); font-weight: 600; }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Writing Plain-English Incident Timelines and Public Status Pages for High-Availability Web Services",
+    "description": "Edition #05 of Southern Cross Digital Digest outlining practical standards for clear incident timelines, time-zone labelling, and accessible public status pages.",
+    "inLanguage": "en-AU",
+    "datePublished": "2026-12-25",
+    "dateModified": "2026-12-25",
+    "author": {
+      "@type": "Person",
+      "name": "Alex Reed",
+      "homeLocation": {
+        "@type": "Place",
+        "name": "Sydney, Australia"
+      }
+    }
+  }
+  </script>
+</head>
+<body>
+  <div class="digest-frame">
+    <header class="issue-head">
+      <div class="issue-pill">Issue #05 | Sydney, Australia | 2026-12-25</div>
+      <a class="issue-brand" href="/">Southern Cross Digital Digest</a>
+      <h1>Writing Plain-English Incident Timelines and Public Status Pages for High-Availability Web Services</h1>
+      <p class="issue-meta">Independent web operations and service communication review by Alex Reed</p>
+    </header>
+    <main>
+      <section class="brief-item">
+        <h2>1. Lead With User Impact Instead of Internal Infrastructure Jargon</h2>
+        <p>When a high-availability web service experiences degraded performance, the first status update determines whether support queues remain manageable or flood within minutes. Posting an engineering message such as "Elevated 5xx errors on Sydney edge worker pool after schema migration" tells an ordinary customer almost nothing about what still works.</p>
+        <p>Effective incident copy reverses the order immediately. Open every update with the observable symptom and affected scope: which action is impaired, which regions or user groups are impacted, whether stored data remains safe, and what workaround exists right now. Technical root causes belong in the post-incident summary once recovery is confirmed.</p>
+      </section>
+      <section class="brief-item">
+        <h2>2. Structuring Predictable Four-Stage Incident Timelines</h2>
+        <p>Readers refreshing a status page during an outage want steady rhythm more than optimistic promises. Standardising timelines around four distinct labels keeps updates scannable across desktop and mobile browsers: <strong>Investigating</strong> (symptom acknowledged within ten minutes of detection), <strong>Identified</strong> (faulty component isolated and mitigation chosen), <strong>Monitoring</strong> (fix deployed and latency returning to baseline), and <strong>Resolved</strong> (service verified stable over a full observation window).</p>
+        <p>Always commit to a fixed next-update interval, such as every thirty minutes, even if the investigation has not changed state. Publishing a brief "Still investigating; mitigation script running, next update at 14:30 AEDT" note reassures users that engineers remain actively engaged. Explicit local time-zone labels alongside UTC timestamps prevent confusion across Sydney, Perth, Auckland, and Singapore readers.</p>
+      </section>
+      <section class="brief-item">
+        <h2>3. Availability, Speed, and Accessibility Under Stress</h2>
+        <p>A public status page fails its primary purpose if it shares the same origin cluster, identity provider, or heavy client-side bundle as the broken application. Host status feeds on an independent static or multi-region infrastructure with zero login wall and minimal page weight so they load quickly even during regional mobile congestion, aligning with baseline reliability principles highlighted in the <a href="https://web.dev/articles/vitals" rel="noopener noreferrer">web.dev Core Web Vitals documentation</a>.</p>
+        <p>Visual clarity also requires non-colour status cues. Relying solely on green, amber, and red dots excludes colour-blind readers and fails fundamental contrast and perceivability requirements under the <a href="https://www.w3.org/WAI/standards-guidelines/wcag/" rel="noopener noreferrer">W3C Web Content Accessibility Guidelines (WCAG)</a>. Pair every status badge with an explicit text word such as "Operational", "Degraded", or "Outage", and keep historical incident logs in semantic HTML lists.</p>
+      </section>
+      <section class="brief-item">
+        <h2>4. Subscriber Alerts and Post-Incident Accountability</h2>
+        <p>Many services offer optional email or webhook incident notifications. Respectful alerting follows clean subscriber-consent hygiene aligned with Australian digital messaging standards published by the <a href="https://www.acma.gov.au/" rel="noopener noreferrer">Australian Communications and Media Authority (ACMA)</a>: allow component-level opt-in, keep marketing announcements strictly separate from outage alerts, and include a one-click unsubscribe path in every operational email.</p>
+        <div class="checklist-box">
+          <strong>Pre-publication check for every public status update:</strong>
+          <ul>
+            <li>Does the first sentence state what users currently experience in plain English?</li>
+            <li>Are timestamps printed with explicit UTC and local AEST or AEDT time zones?</li>
+            <li>Does the update name the exact clock time of the next scheduled check-in?</li>
+            <li>Are status badges legible without relying on colour alone?</li>
+            <li>Does the page remain readable with JavaScript disabled on a slow mobile link?</li>
+          </ul>
+        </div>
+        <p>Calm, factual incident timelines build durable trust precisely when systems stumble. Users forgive brief technical faults far more readily than silence, evasive language, or broken status dashboards.</p>
+      </section>
+      <section class="brief-item">
+        <h2>Editorial Note</h2>
+        <p>Prepared by Alex Reed in Sydney, Australia strictly as an independent service reliability and technical communication note. Return to the <a href="/">Southern Cross Digital Digest home page</a>.</p>
+      </section>
+    </main>
+    <footer class="issue-foot">
+      <a href="/">Return to Digest Home</a> | Southern Cross Digital Digest by Alex Reed (Sydney, AU) | 2026-12-25
+    </footer>
+  </div>
+</body>
+</html>
